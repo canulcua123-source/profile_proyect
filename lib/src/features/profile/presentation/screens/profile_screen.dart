@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:profile_program/src/core/theme/app_theme.dart';
+import 'package:profile_program/src/features/profile/presentation/widgets/profile_avatar.dart';
+import 'package:profile_program/src/features/profile/presentation/widgets/stats_row.dart';
+import 'package:profile_program/src/features/profile/presentation/widgets/user_info_section.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -6,114 +10,61 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-  backgroundColor: const Color.fromARGB(255, 142, 129, 166), 
-  appBar: AppBar(
-    title: const Text('Profile'),
-    centerTitle: true,
-  ),
-  body: Center(
-  child: Container(
-    width: 300,
-    height: 450,
-    padding: const EdgeInsets.all(16.0),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(15.0),
-      boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha(51),
-                spreadRadius: 5,
-                blurRadius: 7,
-                offset: const Offset(0, 3), // changes position of shadow
+      backgroundColor: AppTheme.scaffoldBackground,
+      appBar: AppBar(
+        title: const Text('Profile'),
+        centerTitle: true,
+      ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 400),
+                    child: Container(
+                      padding: const EdgeInsets.all(16.0),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AppTheme.cardGradientStart,
+                            AppTheme.cardGradientEnd
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(15.0),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppTheme.shadowColor,
+                            spreadRadius: 5,
+                            blurRadius: 7,
+                            offset: const Offset(0, 3), // changes position of shadow
+                          ),
+                        ],
+                      ),
+                      child: const Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          ProfileAvatar(),
+                          AppTheme.verticalSpacingMedium,
+                          UserInfoSection(),
+                          AppTheme.verticalSpacingLarge,
+                          StatsRow(),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
-            ],
-    ),
-    child: Column(
-  mainAxisAlignment: MainAxisAlignment.center, // Center children vertically
-  children: <Widget>[
-    const CircleAvatar(
-  radius: 60,
-  backgroundImage: AssetImage('assets/images/profile_pic.jpg'),
-),
-const SizedBox(height: 16),
-const Text(
-  'Gustavo Gonzalez',
-  style: TextStyle(
-    fontSize: 24,
-    fontWeight: FontWeight.bold,
-  ),
-),
-const SizedBox(height: 4),
-Text(
-  '@gusglez27',
-  style: TextStyle(
-    fontSize: 16,
-    color: Colors.grey,
-  ),
-),
-const SizedBox(height: 24),
-const Row(
-  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  children: <Widget>[
-    // Inside the Row's children list
-Column(
-  children: <Widget>[
-    Text(
-      'Publicaciones',
-      style: TextStyle(fontSize: 14, color: Colors.grey),
-    ),
-    SizedBox(height: 5),
-    Text(
-      '536',
-      style: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
+            ),
+          );
+        },
       ),
-    ),
-  ],
-),
-Column(
-  children: <Widget>[
-    Text(
-      'Seguidores',
-      style: TextStyle(fontSize: 14, color: Colors.grey),
-    ),
-    SizedBox(height: 5),
-    Text(
-      '5790',
-      style: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-      ),
-    ),
-  ],
-),
-Column(
-  children: <Widget>[
-    Text(
-      'Seguidos',
-      style: TextStyle(fontSize: 14, color: Colors.grey),
-    ),
-    SizedBox(height: 5),
-    Text(
-      '10',
-      style: TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-      ),
-    ),
-  ],
-),
-                    
-  ],
-  
-),
-
-  ],
-), // Placeholder
-  ),
-),
-);
+    );
   }
 }
-

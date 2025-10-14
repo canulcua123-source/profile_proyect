@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:profile_program/src/core/theme/app_theme.dart';
+
+class ProfileAvatar extends StatelessWidget {
+  const ProfileAvatar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        const CircleAvatar(
+          radius: AppTheme.avatarRadius,
+          backgroundImage: AssetImage('assets/images/profile_pic.jpg'),
+        ),
+        Positioned(
+          bottom: 0,
+          right: 0,
+          child: Container(
+            padding: const EdgeInsets.all(2.0),
+            decoration: const BoxDecoration(
+              color: AppTheme.verificationBadgeColor,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.check,
+              color: AppTheme.verificationIconColor,
+              size: AppTheme.verificationIconSize,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
