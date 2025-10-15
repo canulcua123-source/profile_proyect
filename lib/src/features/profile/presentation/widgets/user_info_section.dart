@@ -8,15 +8,9 @@ class UserInfoSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Column(
       children: [
-        Text(
-          'Gustavo Gonzalez',
-          style: AppTheme.headlineStyle,
-        ),
+        Text('jesus canul', style: AppTheme.headlineStyle),
         AppTheme.verticalSpacingXSmall,
-        Text(
-          '@gusglez27',
-          style: AppTheme.usernameStyle,
-        ),
+        Text('@gusglez27', style: AppTheme.usernameStyle),
       ],
     );
   }
